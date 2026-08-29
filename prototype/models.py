@@ -2,9 +2,6 @@
 from sqlalchemy import create_engine, Column, Integer, String, ForeignKey, Text, JSON, TypeDecorator
 # pyrefly: ignore [missing-import]
 from sqlalchemy.orm import sessionmaker, declarative_base, relationship
-import json
-
-
 
 
 Base = declarative_base()
@@ -13,13 +10,13 @@ Base = declarative_base()
 engine = create_engine('sqlite:///demo.db', connect_args={"check_same_thread": False})
 
 
-
-
 class User(Base):
     __tablename__ = 'users'
     id = Column(String, primary_key=True)
     email = Column(String, unique=True)
     created_at = Column(String) # Keeping it simple as string for prototype
+
+    master_resumes = relationship("MasterResume", uselist=False, back_populates="user")
 
 class MasterResume(Base):
     __tablename__ = 'master_resumes'
@@ -30,6 +27,7 @@ class MasterResume(Base):
     social_links = Column(JSON) # e.g., {"linkedin": "...", "github": "..."}
     professional_summary = Column(Text)
     
+    user = relationship("User", back_populates="master_resumes")
     components = relationship("ResumeComponent", back_populates="resume")
 
 class ResumeComponent(Base):
@@ -40,5 +38,6 @@ class ResumeComponent(Base):
     content = Column(JSON) # Holds the specific details
     
     resume = relationship("MasterResume", back_populates="components")
+
 
 Base.metadata.create_all(engine)
