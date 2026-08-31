@@ -1,0 +1,2 @@
+Node 1: Scraping the job
+Node 2: Analyzing
