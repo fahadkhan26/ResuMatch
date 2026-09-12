@@ -49,6 +49,14 @@ dummy_components = [
             "degree": "B.S. Computer Science",
             "grad_year": "2019"
         }
+    ),
+    ResumeComponent(
+        component_type="certification",
+        content={
+            "name": "AWS Certified Solutions Architect",
+            "issuer": "Amazon Web Services",
+            "year": "2022"
+        }
     )
 ]
 
